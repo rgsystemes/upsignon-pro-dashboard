@@ -80,6 +80,28 @@ class ResellerBanks extends React.Component {
       this.props.setIsLoading(false);
     }
   };
+  deactivateBank = async (id) => {
+    try {
+      this.props.setIsLoading(true);
+      await bankUrlFetch(`/api/deactivate-bank/${id}`, 'POST', null);
+      await this.props.fetchBanks();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      this.props.setIsLoading(false);
+    }
+  };
+  reactivateBank = async (id) => {
+    try {
+      this.props.setIsLoading(true);
+      await bankUrlFetch(`/api/reactivate-bank/${id}`, 'POST', null);
+      await this.props.fetchBanks();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      this.props.setIsLoading(false);
+    }
+  };
 
   resendBankSetupEmail = async (bankId) => {
     try {
@@ -191,6 +213,7 @@ class ResellerBanks extends React.Component {
               </th>
               <th>{i18n.t('sasettings_nb_users')}</th>
               <th>{i18n.t('sasettings_bank_created_at')}</th>
+              <th>{i18n.t('sasettings_bank_deactivated_status')}</th>
               <th>{i18n.t('actions')}</th>
             </tr>
           </thead>
@@ -222,6 +245,13 @@ class ResellerBanks extends React.Component {
                     </td>
                     <td>{new Date(bank.created_at).toLocaleDateString()}</td>
                     <td>
+                      {bank.deactivated && (
+                        <span className="expired-text">
+                          {i18n.t('sasettings_bank_deactivated_status')}
+                        </span>
+                      )}
+                    </td>
+                    <td>
                       <button
                         type="button"
                         className="action"
@@ -229,6 +259,22 @@ class ResellerBanks extends React.Component {
                       >
                         {i18n.t('setup_link_resend_email_button')}
                       </button>
+                      {!isRestrictedSuperadmin && (
+                        <div
+                          className="action"
+                          onClick={() =>
+                            bank.deactivated
+                              ? this.reactivateBank(bank.id)
+                              : this.deactivateBank(bank.id)
+                          }
+                        >
+                          {i18n.t(
+                            bank.deactivated
+                              ? 'sasettings_bank_reactivate'
+                              : 'sasettings_bank_deactivate',
+                          )}
+                        </div>
+                      )}
                       {this.props.isSuperadmin && !isRestrictedSuperadmin && (
                         <div
                           className={`action ${isRestrictedSuperadmin ? 'disabledUI' : ''}`}
@@ -243,7 +289,7 @@ class ResellerBanks extends React.Component {
               })
             ) : (
               <tr>
-                <td colSpan={6} style={{ textAlign: 'center', color: '#888' }}>
+                <td colSpan={7} style={{ textAlign: 'center', color: '#888' }}>
                   {i18n.t('no_banks_found') || 'Aucune banque trouvée'}
                 </td>
               </tr>
@@ -253,6 +299,7 @@ class ResellerBanks extends React.Component {
               <td></td>
               <td></td>
               <td>{filteredBanks.reduce((r, b) => r + parseInt(b.nb_users), 0)}</td>
+              <td></td>
               <td></td>
               <td></td>
             </tr>
