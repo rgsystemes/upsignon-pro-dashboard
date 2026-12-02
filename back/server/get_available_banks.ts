@@ -9,6 +9,7 @@ export const get_available_banks = async (req: any, res: any): Promise<void> => 
         b.name,
         b.reseller_id,
         b.created_at,
+        b.deactivated,
         COUNT(DISTINCT u.id) AS nb_users
       FROM banks AS b
       LEFT JOIN users AS u

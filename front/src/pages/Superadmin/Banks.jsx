@@ -160,6 +160,28 @@ class Banks extends React.Component {
       this.props.setIsLoading(false);
     }
   };
+  deactivateBank = async (id) => {
+    try {
+      this.props.setIsLoading(true);
+      await bankUrlFetch(`/api/deactivate-bank/${id}`, 'POST', null);
+      await this.props.fetchBanks();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      this.props.setIsLoading(false);
+    }
+  };
+  reactivateBank = async (id) => {
+    try {
+      this.props.setIsLoading(true);
+      await bankUrlFetch(`/api/reactivate-bank/${id}`, 'POST', null);
+      await this.props.fetchBanks();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      this.props.setIsLoading(false);
+    }
+  };
 
   fetchResellers = async () => {
     try {
@@ -600,6 +622,7 @@ class Banks extends React.Component {
                     </div>
                   </th>
                 )}
+                <th>{i18n.t('sasettings_bank_deactivated_status')}</th>
                 {!isRestrictedSuperadmin && <th>{i18n.t('actions')}</th>}
               </tr>
             </thead>
@@ -616,6 +639,8 @@ class Banks extends React.Component {
                   toggleBankSetting={this.toggleBankSetting}
                   toggleShowBankSettings={this.toggleShowBankSettings}
                   onAskDelete={this.askDeleteBank}
+                  onDeactivate={this.deactivateBank}
+                  onReactivate={this.reactivateBank}
                 />
               ))}
               {spacerRow('bottom-spacer', bottomSpacerHeight)}
@@ -632,6 +657,7 @@ class Banks extends React.Component {
                 <td></td>
                 {isSaasServer && <td></td>}
                 {!isRestrictedSuperadmin && <td></td>}
+                <td></td>
                 {!isRestrictedSuperadmin && <td></td>}
               </tr>
             </tbody>
@@ -652,6 +678,8 @@ const BankRow = React.memo(function BankRow(props) {
     toggleBankSetting,
     toggleShowBankSettings,
     onAskDelete,
+    onDeactivate,
+    onReactivate,
   } = props;
   return (
           <tr key={bank.id} data-bank-id={bank.id}>
@@ -793,6 +821,13 @@ const BankRow = React.memo(function BankRow(props) {
                 }}
               />
             )}
+            <td>
+              {bank.deactivated && (
+                <span className="expired-text">
+                  {i18n.t('sasettings_bank_deactivated_status')}
+                </span>
+              )}
+            </td>
             {!isRestrictedSuperadmin && (
               <td className={showSettings ? 'settings-column-expanded' : ''}>
                 <div
@@ -825,6 +860,14 @@ const BankRow = React.memo(function BankRow(props) {
             )}
             {!isRestrictedSuperadmin && (
               <td>
+                <div
+                  className="action"
+                  onClick={() =>
+                    bank.deactivated ? onReactivate(bank.id) : onDeactivate(bank.id)
+                  }
+                >
+                  {i18n.t(bank.deactivated ? 'sasettings_bank_reactivate' : 'sasettings_bank_deactivate')}
+                </div>
                 <div
                   className={`action ${isRestrictedSuperadmin ? 'disabledUI' : ''}`}
                   onClick={() => onAskDelete(bank.id)}

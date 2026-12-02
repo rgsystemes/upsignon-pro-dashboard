@@ -413,6 +413,11 @@ const translations = {
   sasettings_bank_delete_warning:
     'Êtes-vous sûr de vouloir supprimer cette banque ? Tous les coffres-forts associés à cette banque et les secrets qui y sont stockés seront définitivement supprimés. Cette action est irréversible !',
   sasetting_confirm_bank_delete: 'Pour confirmer, saisissez exactement "$name"',
+  sasettings_bank_deactivate: 'Désactiver',
+  sasettings_bank_reactivate: 'Réactiver',
+  sasettings_bank_deactivated_status: 'Désactivée',
+  bank_deactivated_banner:
+    "Cette banque a été désactivée. Les utilisateurs ne peuvent plus accéder à l'application. Contactez votre interlocuteur commercial pour la réactiver.",
   sasettings_email_config: "Configuration de l'envoi d'emails",
   sasettings_email_config_use_postfix:
     "Postfix est utilisé pour l'envoi des emails. Vous n'avez rien d'autre à configurer.",
