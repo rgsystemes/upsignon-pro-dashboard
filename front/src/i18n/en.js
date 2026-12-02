@@ -398,6 +398,11 @@ const translations = {
   sasettings_bank_delete_warning:
     'Are you sure you want to delete this bank of vaults? All vaults associated with this bank and the secrets stored in them will be permanently deleted. This action is irreversible!',
   sasetting_confirm_bank_delete: 'To confirm, please type exactly "$name"',
+  sasettings_bank_deactivate: 'Deactivate',
+  sasettings_bank_reactivate: 'Reactivate',
+  sasettings_bank_deactivated_status: 'Deactivated',
+  bank_deactivated_banner:
+    'This bank has been deactivated. Users can no longer access the application. Contact your account manager to reactivate it.',
   sasettings_email_config: 'Sending email configuration',
   sasettings_email_config_use_postfix:
     'Postfix is used to send emails. You have nothing else to configure.',

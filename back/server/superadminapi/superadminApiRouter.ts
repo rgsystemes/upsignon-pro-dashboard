@@ -3,6 +3,8 @@ import { delete_admin } from './delete_admin';
 import { delete_bank } from './delete_bank';
 import { get_banks } from './get_banks';
 import { update_bank_as_superadmin } from './update_bank';
+import { deactivate_bank } from './deactivate_bank';
+import { reactivate_bank } from './reactivate_bank';
 import { get_admins } from './get_admins';
 import { insert_bank } from './insert_bank';
 import { insert_admin } from './insert_admin';
@@ -66,6 +68,8 @@ superadminApiRouter.get('/banks', get_banks);
 superadminApiRouter.post('/insert-bank', insert_bank);
 superadminApiRouter.post('/update-bank', update_bank_as_superadmin);
 superadminApiRouter.post('/delete-bank/:id', delete_bank);
+superadminApiRouter.post('/deactivate-bank/:id', deactivate_bank);
+superadminApiRouter.post('/reactivate-bank/:id', reactivate_bank);
 
 // RESELLERS
 superadminApiRouter.get('/resellers', get_resellers);
