@@ -133,6 +133,8 @@ class App extends React.Component {
         </div>
       );
     }
+    const currentBank = this.state.banks.find((b) => b.id === parseInt(bankId));
+
     let path = window.location.href.replace(baseFrontUrl, '');
 
     let pageContent = (
@@ -277,7 +279,12 @@ class App extends React.Component {
           bankSearch={this.state.bankSearch}
           onBankSearchChange={this.handleBankSearch}
         />
-        {pageContent}
+        <div className="main-content">
+          {currentBank?.deactivated && bankId !== 'superadmin' && !resellerId && (
+            <div className="bank-deactivated-banner">{i18n.t('bank_deactivated_banner')}</div>
+          )}
+          {pageContent}
+        </div>
         <div
           style={{
             position: 'absolute',

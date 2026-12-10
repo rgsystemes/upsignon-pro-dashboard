@@ -373,14 +373,14 @@ const translations = {
   sasettings_disable_reset_pwd_manual_admin_check:
     "Désactiver la validation manuelle d'un administrateur pour les demandes de réinitialisation de mot de passe",
   sasettings_disable_offline_desktop:
-    'Par défaut, désactiver le mode hors-ligne sur MacOS, Windows, Linux',
+    'Par défaut, désactiver le mode hors-ligne sur MacOS, Windows, Linux, web',
   sasettings_disable_offline_mobile: 'Par défaut, désactiver le mode hors-ligne sur iOS, Android',
   sasettings_max_autolock_delay_desktop:
-    'Délai de verrouillage automatique MAXIMUM sur MacOS, Windows, Linux',
+    'Délai de verrouillage automatique MAXIMUM sur MacOS, Windows, Linux, web',
   sasettings_max_autolock_delay_mobile:
     'Délai de verrouillage automatique MAXIMUM sur iOS, Android',
   sasettings_default_autolock_delay_desktop:
-    'Délai de verrouillage automatique par DÉFAUT sur MacOS, Windows, Linux',
+    'Délai de verrouillage automatique par DÉFAUT sur MacOS, Windows, Linux, web',
   sasettings_default_autolock_delay_mobile:
     'Délai de verrouillage automatique par DÉFAUT sur iOS, Android',
   sasettings_allow_csv_export: "Par défaut, autoriser l'export CSV",
@@ -394,6 +394,8 @@ const translations = {
   user_allow_android: 'Android',
   user_allow_macos: 'macOS',
   user_allow_linux: 'Linux',
+  sasettings_allow_web: "Par défaut, autoriser l'application web",
+  user_allow_web: 'Application web',
   sasettings_require_admin_check_for_second_device:
     "Exiger une validation manuelle d'un administrateur pour l'ajout de plus d'un appareil",
   sasettings_prevent_update_popup:
@@ -411,6 +413,11 @@ const translations = {
   sasettings_bank_delete_warning:
     'Êtes-vous sûr de vouloir supprimer cette banque ? Tous les coffres-forts associés à cette banque et les secrets qui y sont stockés seront définitivement supprimés. Cette action est irréversible !',
   sasetting_confirm_bank_delete: 'Pour confirmer, saisissez exactement "$name"',
+  sasettings_bank_deactivate: 'Désactiver',
+  sasettings_bank_reactivate: 'Réactiver',
+  sasettings_bank_deactivated_status: 'Désactivée',
+  bank_deactivated_banner:
+    "Cette banque a été désactivée. Les utilisateurs ne peuvent plus accéder à l'application. Contactez votre interlocuteur commercial pour la réactiver.",
   sasettings_email_config: "Configuration de l'envoi d'emails",
   sasettings_email_config_use_postfix:
     "Postfix est utilisé pour l'envoi des emails. Vous n'avez rien d'autre à configurer.",

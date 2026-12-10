@@ -9,6 +9,7 @@ export const get_banks = async (req: any, res: any): Promise<void> => {
         banks.id,
         banks.name,
         banks.settings,
+        banks.deactivated,
         COUNT(users.id) AS nb_users,
         banks.reseller_id,
         resellers.name as reseller_name

@@ -6,10 +6,19 @@
   overflow: hidden;
 }
 
+.main-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
 /* Pages */
 .page {
   flex: 1;
-  height: 100%;
+  min-height: 0;
   min-width: 0;
   overflow-y: auto;
   padding: 0 20px 200px 20px;
@@ -43,4 +52,13 @@ p {
 .greyrow td {
   background-color: grey;
   color: white;
+}
+
+.bank-deactivated-banner {
+  flex-shrink: 0;
+  background-color: #D0312D;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  padding: 12px 20px;
 }
