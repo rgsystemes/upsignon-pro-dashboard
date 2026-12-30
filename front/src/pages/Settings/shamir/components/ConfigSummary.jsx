@@ -3,6 +3,14 @@ import { MinSharesSecurityComment } from './MinSharesSecurityComment';
 import { ShamirState } from './ShamirState';
 import { ShareholdersResilienceComment } from './ShareholdersResilienceComment';
 
+// Shareholders are compared by signing key when available: vault ids may differ between configs
+// created before and after a bank migration (on-premise -> SaaS).
+const isSameShareholder = (a, b) => {
+  if (a.signingPubKey && b.signingPubKey) return a.signingPubKey === b.signingPubKey;
+  return a.vaultId != null && a.vaultId === b.vaultId;
+};
+const shareholderKey = (s) => s.signingPubKey || s.vaultId || s.id || s.email;
+
 export const ConfigSummary = (p) => {
   const {
     creationDesign,
@@ -84,12 +92,12 @@ export const ConfigSummary = (p) => {
         )}
         <div>
           {previousConfig?.shareholders
-            .filter((s) => !holders.find((h) => h.vaultId === s.vaultId))
+            .filter((s) => !holders.find((h) => isSameShareholder(h, s)))
             .map((s) => (
-              <div className="oldValue" key={s.vaultId}>{`${s.email} - ${s.bankName}`}</div>
+              <div className="oldValue" key={shareholderKey(s)}>{`${s.email} - ${s.bankName}`}</div>
             ))}
           {holders.map((h) => {
-            return <div key={h.vaultId}>{`${h.email} - ${h.bankName}`}</div>;
+            return <div key={shareholderKey(h)}>{`${h.email} - ${h.bankName}`}</div>;
           })}
         </div>
         <div>{resilience}</div>
@@ -115,7 +123,11 @@ export const ConfigSummary = (p) => {
             <br />
             <div>
               {approvingShareholders.map((ap) => {
-                return <div key={ap.vaultId}>{`${ap.email || '--'} - ${ap.bankName || '--'}`}</div>;
+                return (
+                  <div
+                    key={shareholderKey(ap)}
+                  >{`${ap.email || '--'} - ${ap.bankName || '--'}`}</div>
+                );
               })}
               {approvingShareholders.length === 0 && '--'}
             </div>
@@ -125,7 +137,11 @@ export const ConfigSummary = (p) => {
             <br />
             <div>
               {refusingShareholders.map((ap) => {
-                return <div key={ap.vaultId}>{`${ap.email || '--'} - ${ap.bankName || '--'}`}</div>;
+                return (
+                  <div
+                    key={shareholderKey(ap)}
+                  >{`${ap.email || '--'} - ${ap.bankName || '--'}`}</div>
+                );
               })}
               {refusingShareholders.length === 0 && '--'}
             </div>

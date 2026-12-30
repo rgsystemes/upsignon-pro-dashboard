@@ -24,7 +24,8 @@ export const shamirCreateConfig = async (req: Request, res: Response): Promise<v
       req.body,
       Joi.object({
         minShares: Joi.number().min(1).required(),
-        selectedHolderIds: Joi.array().items(Joi.number()).required(),
+        // the apps reject a config in which the same shareholder is listed several times
+        selectedHolderIds: Joi.array().items(Joi.number()).unique().required(),
         supportEmail: Joi.string().required(),
       }),
     );
