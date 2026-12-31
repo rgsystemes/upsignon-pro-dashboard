@@ -322,6 +322,7 @@ const translations = {
   sasettings_superadmin_role_admin: 'Admin',
   sasettings_superadmin_role_restricted_superadmin: 'Superadmin restreint',
   sasettings_superadmin_role_superadmin: 'Superadmin',
+  sasettings_superadmin_shamir_alerts: 'Reçoit les alertes de sécurité Shamir',
   sasettings_superadmins_invite: 'Autoriser',
   sasettings_banks: 'Banques de coffres-forts',
   sasettings_banks_explanation:
