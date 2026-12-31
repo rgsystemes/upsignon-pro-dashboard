@@ -104,6 +104,20 @@ class Admins extends React.Component {
       this.props.setIsLoading(false);
     }
   };
+  updateAdminShamirAlerts = async (adminId, receivesShamirAlerts) => {
+    try {
+      this.props.setIsLoading(true);
+      await bankUrlFetch('/api/update-admin-shamir-alerts', 'POST', {
+        adminId,
+        receivesShamirAlerts,
+      });
+      await this.fetchAdmins();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      this.props.setIsLoading(false);
+    }
+  };
   deleteAdmin = async (id) => {
     const confirmation = window.confirm(i18n.t('sasettings_admin_delete_warning'));
     if (confirmation) {
@@ -193,6 +207,7 @@ class Admins extends React.Component {
                 <th>{i18n.t('settings_admin_email')}</th>
                 <th>{i18n.t('settings_admin_created_at')}</th>
                 <th>{i18n.t('menu_superadmin')}</th>
+                <th>{i18n.t('sasettings_superadmin_shamir_alerts')}</th>
                 <th>{i18n.t('settings_admin_banks')}</th>
                 <th>{i18n.t('actions')}</th>
               </tr>
@@ -224,6 +239,19 @@ class Admins extends React.Component {
                             this.changeSuperadminRole(admin.id, r);
                           }}
                         />
+                      </td>
+                      <td style={{ textAlign: 'center' }}>
+                        {admin.adminRole === 'superadmin' && (
+                          <input
+                            type="checkbox"
+                            aria-label={i18n.t('sasettings_superadmin_shamir_alerts')}
+                            checked={admin.receives_shamir_alerts}
+                            onChange={(e) => {
+                              this.updateAdminShamirAlerts(admin.id, e.target.checked);
+                            }}
+                            disabled={isRestrictedSuperadmin}
+                          />
+                        )}
                       </td>
                       <td
                         style={{
@@ -273,7 +301,7 @@ class Admins extends React.Component {
                     </tr>
                     {isChangeRightsViewVisible && (
                       <tr>
-                        <td colSpan={5}>
+                        <td colSpan={6}>
                           <div className="action" onClick={() => this.closeChangeRights(admin.id)}>
                             {i18n.t('close')}
                           </div>

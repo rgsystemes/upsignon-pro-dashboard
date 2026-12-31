@@ -15,6 +15,7 @@ import { count_password_reset_requests } from '../api/count_password_reset_reque
 import { delete_pwd_reset_request } from '../api/delete_pwd_reset_request';
 import { grant_pwd_reset_request } from '../api/grant_pwd_reset_request';
 import { update_admin_role } from './update_admin_role';
+import { update_admin_shamir_alerts } from './update_admin_shamir_alerts';
 import { get_password_stats } from '../api/get_password_stats';
 import { get_usage_stats } from '../api/get_usage_stats';
 import { get_setting } from './get_setting';
@@ -57,6 +58,7 @@ superadminApiRouter.post('/delete-admin/:id', delete_admin);
 superadminApiRouter.post('/update-admin-bank', update_admin_bank);
 superadminApiRouter.post('/update-admin-reseller', update_admin_reseller);
 superadminApiRouter.post('/update-admin-role', update_admin_role);
+superadminApiRouter.post('/update-admin-shamir-alerts', update_admin_shamir_alerts);
 superadminApiRouter.post(
   '/send_admin_invite_if_exists',
   inviteRateLimiter,
